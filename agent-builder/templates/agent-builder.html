@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quick Agents — AI CRM automation</title>
+<meta name="description" content="Build CRM automations with intelligent agent workflows." />
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet"/>
+
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+
+  :root {
+    --bg: #f0f2f7;
+    --surface: #ffffff;
+    --surface-2: #f8fafd;
+    --surface-3: #f2f5fb;
+    --border: #e2e8f0;
+    --border-strong: #c8d4e3;
+    --text: #0d1b2e;
+    --text-2: #4a5a72;
+    --text-3: #8a98ad;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --blue-xdark: #1e3a8a;
+    --blue-soft: rgba(37,99,235,.08);
+    --blue-glow: rgba(37,99,235,.18);
+    --indigo: #4f46e5;
+    --green: #10b981;
+    --green-soft: rgba(16,185,129,.08);
+    --green-border: rgba(16,185,129,.2);
+    --green-text: #0d9488;
+    --r: 1.75rem;
+    --r-sm: 1.1rem;
+    --shadow-sm: 0 1px 3px rgba(13,27,46,.06),0 1px 2px rgba(13,27,46,.04);
+    --shadow: 0 4px 16px rgba(13,27,46,.07),0 1px 4px rgba(13,27,46,.04);
+    --shadow-lg: 0 12px 40px rgba(13,27,46,.10),0 2px 8px rgba(13,27,46,.05);
+    --shadow-blue: 0 8px 28px rgba(37,99,235,.22);
+  }
+
+  html, body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 1rem 2rem;
+    background: var(--bg);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: .875rem 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .brand { display: flex; align-items: center; gap: .875rem; }
+
+  .brand-icon {
+    width: 2.625rem;
+    height: 2.625rem;
+    border-radius: 1rem;
+    background: linear-gradient(145deg, #1e3a8a, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-blue);
+  }
+
+  .brand-icon svg { color: #fff; }
+  .brand-name { font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; color: var(--text); }
+  .brand-sub { font-size: .78rem; color: var(--text-3); margin-top: .05rem; }
+
+  .header-right { display: flex; align-items: center; gap: .625rem; }
+
+  .badge-saved {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    color: var(--green-text);
+    border-radius: 2rem;
+    padding: .35rem .875rem;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    border-radius: .875rem;
+    font-size: .78rem;
+    font-weight: 600;
+    padding: .5rem 1rem;
+    transition: .15s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    letter-spacing: .01em;
+  }
+
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--indigo) 100%);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: var(--shadow-blue);
+  }
+  .btn-primary:hover { box-shadow: 0 10px 32px rgba(37,99,235,.32); }
+
+  .btn-outline {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text-2);
+  }
+  .btn-outline:hover { border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
+
+  .btn-ghost { background: transparent; border-color: transparent; color: var(--text-3); }
+  .btn-ghost:hover { background: var(--surface-3); color: var(--text-2); }
+
+  .btn-ai {
+    background: var(--blue-soft);
+    border: 1px solid rgba(37,99,235,.15);
+    color: var(--blue);
+    font-size: .75rem;
+    padding: .45rem .9rem;
+  }
+  .btn-ai:hover { background: rgba(37,99,235,.13); border-color: rgba(37,99,235,.25); }
+
+  .btn-icon { width: 2.1rem; height: 2.1rem; padding: 0; border-radius: .75rem; }
+
+  /* ── LAYOUT ── */
+  .main-wrap { max-width: 1400px; margin: 0 auto; padding: 0 2rem 2.5rem; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 400px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+  }
+
+  .card-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .card-body { padding: 1.25rem 1.5rem; }
+
+  /* ── SECTION HEADINGS ── */
+  .sec-title { font-size: .875rem; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+  .sec-sub { font-size: .75rem; color: var(--text-3); margin-top: .25rem; line-height: 1.5; }
+
+  /* ── TEXTAREA ── */
+  .ta-wrap {
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background: var(--surface-2);
+    transition: .2s;
+    display: flex;
+    flex-direction: column;
+    min-height: 22rem;
+    overflow: hidden;
+  }
+
+  .ta-wrap:focus-within {
+    border-color: rgba(37,99,235,.35);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.08);
+    background: var(--surface);
+  }
+
+  .ta-wrap textarea {
+    flex: 1;
+    resize: none;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-family: inherit;
+    font-size: .875rem;
+    line-height: 1.75;
+    color: var(--text);
+    padding: 1rem 1.125rem;
+    min-height: 20rem;
+  }
+
+  .ta-wrap textarea::placeholder { color: var(--text-3); }
+
+  .ta-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding: .625rem 1.125rem;
+  }
+
+  .ta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .68rem;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: .03em;
+    background: var(--blue-soft);
+    border-radius: 2rem;
+    padding: .25rem .625rem;
+  }
+
+  .ta-badge::before {
+    content: '';
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--blue);
+    display: inline-block;
+  }
+
+  .ta-count { font-size: .7rem; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  /* ── TOOL ROWS (static + JS-injected via renderApiNames) ── */
+  #tools { display: flex; flex-direction: column; gap: .75rem; }
+
+  /* JS injects .card-item.tool-card — match both old .tool-row and new classes */
+  .tool-row,
+  .card-item.tool-card {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    padding: .875rem 1rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border) !important;
+    background: var(--surface-2) !important;
+    transition: .15s;
+    cursor: pointer;
+  }
+
+  .tool-row:hover,
+  .card-item.tool-card:hover {
+    border-color: rgba(37,99,235,.2) !important;
+    background: var(--surface) !important;
+    box-shadow: var(--shadow-sm) !important;
+    transform: translateY(-1px);
+  }
+
+  /* .tool-logo — icon wrapper injected by JS */
+  .tool-logo {
+    width: 2.75rem !important;
+    height: 2.75rem !important;
+    flex-shrink: 0;
+    border-radius: .875rem !important;
+    background: var(--blue-soft) !important;
+    border: 1px solid rgba(37,99,235,.12) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+
+  .tool-logo img { width: 1.625rem; height: 1.625rem; object-fit: contain; display: block; }
+  .tool-logo span { font-size: .58rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); }
+
+  /* .tool-name — API title injected by JS */
+  .tool-name {
+    font-size: .82rem !important;
+    font-weight: 600 !important;
+    color: var(--text) !important;
+    line-height: 1.3;
+  }
+
+  /* .tool-description — API subtitle injected by JS */
+  .tool-description {
+    font-size: .71rem !important;
+    color: var(--text-3) !important;
+    margin-top: .2rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Legacy icon class */
+  .tool-icon {
+    width: 2.75rem; height: 2.75rem; border-radius: .875rem; flex-shrink: 0;
+    background: var(--blue-soft); border: 1px solid rgba(37,99,235,.12);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tool-icon img { width: 1.625rem; height: 1.625rem; object-fit: contain; display: block; }
+  .tool-icon-text { font-size: .58rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); }
+  .tool-info { flex: 1; min-width: 0; }
+  .tool-desc { font-size: .71rem; color: var(--text-3); margin-top: .2rem; }
+
+  /* Loading card injected by setLoading() */
+  #tools .rounded-xl { border-radius: 1rem !important; border: 1px solid var(--border) !important; background: var(--surface-2) !important; padding: 1rem !important; }
+  #tools .text-sm.font-medium { font-size: .82rem !important; font-weight: 600 !important; color: var(--text) !important; }
+  #tools .mt-1.text-xs.text-muted { font-size: .71rem !important; color: var(--text-3) !important; margin-top: .25rem !important; }
+
+  /* Error text */
+  #tools .text-xs.text-red-500 { font-size: .75rem; color: #ef4444; padding: .5rem 0; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .625rem;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .empty-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 1rem;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .empty-title { font-size: .8rem; font-weight: 600; color: var(--text-2); }
+  .empty-sub { font-size: .72rem; color: var(--text-3); max-width: 16rem; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-thumb { background: #d1dae6; border-radius: 999px; }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Quick Agents</div>
+        <div class="brand-sub">Build CRM automations with intelligent workflows</div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div id="saveStatus" class="badge-saved">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Saved just now
+      </div>
+
+      <button id="saveBtn" class="btn btn-primary" type="button">
+        <svg class="save-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+          <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>
+          <path d="M7 3v4a1 1 0 0 0 1 1h7"/>
+        </svg>
+        <span id="saveBtnLabel">Save</span>
+      </button>
+
+      <button class="btn btn-ghost btn-icon" type="button" aria-label="More options">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <div class="grid-2">
+
+    <!-- Instructions -->
+    <section class="card" style="min-height:520px;display:flex;flex-direction:column">
+      <div class="card-header">
+        <div>
+          <div class="sec-title">Agent Instructions</div>
+          <div class="sec-sub">Describe what this agent should do, how it should behave, and what rules it should follow.</div>
+        </div>
+        <button class="btn btn-ai" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/>
+            <path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/>
+            <path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/>
+          </svg>
+          Improve with AI
+        </button>
+      </div>
+
+      <div class="card-body" style="flex:1;display:flex;flex-direction:column">
+        <div class="ta-wrap" style="flex:1">
+          <textarea
+            id="ta"
+            maxlength="4000"
+            placeholder="e.g. Create an agent that converts call notes into CRM activities and schedules follow-up reminders automatically..."
+          ></textarea>
+          <div class="ta-footer">
+            <span class="ta-badge">AI-assisted editor</span>
+            <span class="ta-count"><span id="count">0</span> / 4,000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside style="display:flex;flex-direction:column;gap:1.25rem">
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="sec-title">Suggested APIs</div>
+            <div class="sec-sub">APIs required based on your prompt</div>
+          </div>
+          <button class="refresh-btn btn btn-outline" type="button" style="font-size:.72rem;padding:.4rem .75rem;border-radius:.75rem">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+              <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+              <path d="M8 16H3v5"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+
+        <div class="card-body">
+          <div id="tools" data-logo-url="{{ url_for('static', filename='images/zohocrm-logo.jpeg') }}">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/>
+                  <path d="M7 7h.01"/>
+                </svg>
+              </div>
+              <div class="empty-title">No APIs suggested yet</div>
+              <div class="empty-sub">Type a prompt and click Save to see recommended APIs.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+  </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/agent-builder.js') }}"></script>
+<script>
+  /* Patch: keep SVG icon intact when JS sets saveBtn text */
+  document.addEventListener("DOMContentLoaded", () => {
+    const saveBtn = document.getElementById("saveBtn");
+    const label = document.getElementById("saveBtnLabel");
+    if (saveBtn && label) {
+      const origDesc = Object.getOwnPropertyDescriptor(Node.prototype, "textContent");
+      Object.defineProperty(saveBtn, "textContent", {
+        set(v) {
+          label.textContent = v;
+        },
+        get() { return origDesc.get.call(this); }
+      });
+    }
+  });
+</script>
+<script>
+  const ta = document.getElementById('ta');
+  const count = document.getElementById('count');
+  if (ta && count) {
+    ta.addEventListener('input', () => { count.textContent = ta.value.length; });
+  }
+</script>
+</body>
+</html>
